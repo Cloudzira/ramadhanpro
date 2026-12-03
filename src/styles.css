@@ -396,3 +396,50 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .update-actions .btn{padding:9px 14px;font-size:13px;min-height:40px}
 .update-actions .btn:disabled{opacity:.7;cursor:progress}
 @media(max-width:430px){.update-banner{flex-wrap:wrap}.update-txt{flex-basis:calc(100% - 52px)}.update-actions{width:100%;justify-content:flex-end}}
+
+/* ───── Imsakiyah, kiblat, target khatam, onboarding (v1.6) ───── */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.imsak-range{display:inline-flex;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.imsak-range button{min-height:36px;padding:0 13px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 13px var(--sans)}
+.imsak-range button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.imsak-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.imsak-table{width:100%;min-width:560px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.imsak-table th,.imsak-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.imsak-table thead th{position:sticky;top:0;background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:700}
+.imsak-table tbody th{text-align:left;font-weight:600}
+.imsak-table small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+.imsak-table tr.ramadan th,.imsak-table tr.ramadan td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.imsak-table tr.today th,.imsak-table tr.today td{box-shadow:inset 0 2px 0 var(--accent),inset 0 -2px 0 var(--accent);font-weight:700}
+.tilawah-card{margin:6px 0 4px}
+.qibla-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.qibla-svg{width:min(210px,60vw);flex:none}
+.qibla-svg .q-ring{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
+.qibla-svg.facing .q-ring{stroke:var(--accent);stroke-width:4}
+.qibla-svg .q-ticks line{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.qibla-svg .q-n{fill:var(--text);font:700 14px var(--sans)}
+.qibla-svg .q-needle{fill:var(--accent)}.qibla-svg .q-kaaba{fill:var(--text)}.qibla-svg .q-pin{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.qibla-copy{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:420px}.qibla-copy strong{font:700 22px var(--display)}.qibla-copy p{margin:0}
+.onb-steps{display:flex;gap:7px;margin:0 0 18px;padding:0;list-style:none}
+.onb-steps li{flex:1;height:5px;border-radius:4px;background:var(--line)}.onb-steps li.on{background:var(--accent)}
+.onb-step[hidden]{display:none}
+.onb-step select{width:100%;min-height:46px;margin:7px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+.onb-actions{display:flex;gap:10px;margin-top:6px}.onb-actions .btn{flex:1}
+.onb-note{min-height:1.4em;margin:0 0 10px!important;color:var(--muted)}
+.onb-error{color:var(--danger)!important}
+@media print{
+  html[data-print="imsak"],html[data-print="imsak"] body,html[data-print="imsak"] .shell,html[data-print="imsak"] .main,html[data-print="imsak"] .grid{height:auto!important;max-height:none!important;overflow:visible!important;position:static!important;display:block!important;background:#fff!important;color:#000!important;padding:0!important;margin:0!important}
+  html[data-print="imsak"] .sidebar,html[data-print="imsak"] .bottom-nav,html[data-print="imsak"] .toast,html[data-print="imsak"] .update-banner,html[data-print="imsak"] .startup-screen,html[data-print="imsak"] .login-screen,html[data-print="imsak"] .app-dialog,html[data-print="imsak"] .search-pop,html[data-print="imsak"] .topbar,html[data-print="imsak"] .page-head,html[data-print="imsak"] .app-footer,html[data-print="imsak"] .grid>section:not(#imsakiyah),html[data-print="imsak"] #imsakiyah .no-print{display:none!important}
+  html[data-print="imsak"] #imsakiyah{width:100%;padding:0!important;border:0!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+  html[data-print="imsak"] .imsak-scroll{overflow:visible!important;border:0!important}
+  html[data-print="imsak"] .imsak-table{min-width:0!important;font-size:11px}
+  html[data-print="imsak"] .imsak-table th,html[data-print="imsak"] .imsak-table td{background:#fff!important;color:#000!important;border-color:#999!important;padding:4px 6px!important;position:static!important;box-shadow:none!important}
+  html[data-print="imsak"] .imsak-table tr.ramadan th,html[data-print="imsak"] .imsak-table tr.ramadan td{background:#f2f2f2!important}
+  html[data-print="imsak"] .imsak-table tr{break-inside:avoid}
+  html[data-print="imsak"] .imsak-table small{display:inline!important;margin-left:6px;font-size:9px}
+  html[data-print="imsak"] .pill,html[data-print="imsak"] .schedule-meta,html[data-print="imsak"] .imsak-table small{color:#000!important}
+}
+
+.login-form-wrap .dmy-text{min-height:46px;margin:7px 0 14px;border-radius:6px;background:var(--bg)}
+.login-form-wrap .dmy{margin:0}
+.login-form-wrap .dmy-native{width:1px;min-height:0;margin:0;padding:0}
+.onb-hint{font-size:12px}

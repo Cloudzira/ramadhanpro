@@ -102,12 +102,16 @@ export const FEATURES = [
 
   // Kalender
   { title: 'Kalender ibadah', desc: 'Kalender bulanan dengan tanggal Hijriah', view: 'calendar', find: ['Kalender ibadah'], kw: 'tanggal hijriah bulan hari ramadhan lebaran' },
+  { title: 'Jadwal imsakiyah', desc: 'Tabel waktu imsak sampai isya sebulan penuh, bisa dicetak', view: 'calendar', id: 'imsakiyah', kw: 'tabel imsakiyah sebulan cetak pdf print jadwal sahur imsak berbuka' },
+  { title: 'Pengingat kalender (.ics)', desc: 'Unduh jadwal shalat dan imsak ke aplikasi Kalender', view: 'calendar', id: 'imsakiyah', kw: 'ics ekspor kalender alarm pengingat google calendar unduh' },
+  { title: 'Arah kiblat', desc: 'Kompas dan derajat arah kiblat dari lokasimu', view: 'calendar', id: 'qibla', kw: 'kompas qiblat kabah arah mata angin derajat' },
   { title: 'Ringkasan target', desc: 'Rekap target di tanggal terpilih', view: 'calendar', find: ['Ringkasan target'], kw: 'rekap tanggal terpilih' },
 
   // Mutabaah
   { title: 'Shalat fardhu', desc: 'Centang lima shalat wajib hari ini', view: 'daily', find: ['Shalat fardhu'], kw: 'wajib lima waktu subuh dzuhur ashar maghrib isya catat mutabaah' },
   { title: 'Amalan sunnah dan harian', desc: 'Rawatib, dhuha, tarawih, witir, zikir', view: 'daily', find: ['Amalan sunnah'], kw: 'rawatib dhuha witir tarawih zikir pagi petang sunnah checklist' },
   { title: 'Tilawah Al-Qur’an', desc: 'Catat halaman tilawah hari ini', view: 'daily', find: ['Tilawah'], kw: 'baca quran halaman tadarus khatam juz' },
+  { title: 'Target khatam', desc: 'Progres halaman, sisa hari, dan halaman per hari untuk mencapai target', view: 'daily', id: 'tilawah-target', kw: 'khatam target tilawah juz halaman per hari progres tadarus' },
   { title: 'Sedekah hari ini', desc: 'Catat nominal sedekah harian', view: 'daily', find: ['Sedekah'], kw: 'infaq nominal rupiah amal' },
   { title: 'Jurnal singkat', desc: 'Catatan, suasana hati, dan refleksi harian', view: 'daily', find: ['Jurnal singkat'], kw: 'catatan harian mood hati refleksi diary muhasabah' },
   { title: 'Catat mutabaah', desc: 'Checklist ibadah harian', view: 'daily', find: ['Shalat fardhu'], kw: 'mutabaah yaumiyah harian tandai checklist jurnal' },

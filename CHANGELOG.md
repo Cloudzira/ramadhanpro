@@ -1,5 +1,24 @@
 # Catatan perubahan
 
+## 1.6.0 — Imsakiyah, pengingat kalender, kiblat, target khatam, onboarding
+- **Jadwal imsakiyah** di halaman Kalender: tabel imsak–isya untuk bulan yang tampil atau 30 hari Ramadhan, hari ini dan hari Ramadhan ditandai. Tombol **Cetak / simpan PDF** (gaya cetak khusus, muat satu halaman).
+- **Pengingat kalender (.ics)**: unduh jadwal shalat dan imsak (plus alarm sahur 30 menit sebelum imsak, label "berbuka" untuk Maghrib di bulan Ramadhan). Alarm dibunyikan aplikasi Kalender, jadi tetap berbunyi walau RamadhanPro tertutup.
+- **Arah kiblat**: derajat dan arah mata angin dari lokasi tersimpan, plus kompas opsional lewat sensor perangkat (izin diminta saat diaktifkan, otomatis mati saat pindah halaman).
+- **Target khatam** di Mutabaah: halaman dibaca selama 30 hari Ramadhan, sisa halaman, halaman per hari yang dibutuhkan, dan perkiraan dengan ritme sekarang (1 juz = 20 halaman).
+- **Onboarding 3 langkah** untuk pengguna baru: nama → kota dan awal Ramadhan (terisi dari perkiraan Hijriah) → izin notifikasi. Hanya nama yang wajib; "Lanjut tanpa mengisi nama" tetap ada.
+- Modul baru: `imsakiyah.js`, `tilawah.js`, `compass.js` (logika murni, dites), `views/jadwal.js`. Pencarian memuat 4 entri baru.
+- Tes: 111 (dari 96), termasuk `imsakiyah.test.mjs` dan `tilawah.test.mjs`.
+- Pengguna lama tidak melihat onboarding. Halaman lain tidak berubah (HTML 130 kombinasi fase × tema × mode × halaman dibandingkan; hanya panel baru yang berbeda).
+- Catatan: pengingat bawaan aplikasi tetap hanya aktif saat aplikasi terbuka; gunakan berkas .ics untuk alarm yang andal.
+
+## 1.5.6 — Kode dipecah menjadi modul (tanpa perubahan tampilan)
+- `src/app.js` turun dari ±93 KB menjadi ±30 KB; kini hanya berisi penghubung: pendengar kejadian (router event), render, pengingat, pemasangan PWA, pencarian, dan layar masuk.
+- Modul baru: `store.js` (state bersama: `db`, `ui`, `defaults`, `mergeSnapshot`), `domain.js` (perhitungan fase, skor, jadwal), `components.js` (header, navigasi, kartu, footer), `icons.js`, `constants.js`, `util/date.js`, `util/html.js`, dan satu berkas per halaman di `src/views/` (`home`, `daily`, `calendar`, `plan`, `report`, `settings`).
+- `db` kini satu objek tetap; isinya diganti lewat `replaceDb()` (dipakai saat reset dan pulihkan cadangan). State tampilan (`view`, `selectedDate`, `calMonth`, `storageInfo`) ada di `ui`.
+- Tes keamanan (atribut `value` harus di-escape, tanpa `eval`/`document.write`) dan tes penangan `data-action` kini memeriksa semua berkas di `src/`, bukan hanya `app.js`.
+- Tes baru: `tests/date.test.mjs`, `tests/store.test.mjs`.
+- Diperiksa dengan membandingkan HTML 130 kombinasi (fase × tema × mode × halaman, ditambah alur klik, ekspor, reset, impor) sebelum dan sesudah: identik.
+
 ## 1.5.5 — Rapikan tampilan HP landscape
 - Topbar HP landscape tetap satu baris: kolom pencarian menyusut, ikon pasang/bantuan/profil tidak lagi turun ke bawah.
 - Sidebar landscape dilebarkan sedikit (208px) dan teks salam diberi ruang agar tidak menabrak garis tepi.

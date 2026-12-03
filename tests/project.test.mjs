@@ -9,6 +9,11 @@ import { fileURLToPath } from 'node:url';
 // sintaks aplikasi valid, dan tombol di tampilan punya penangan. Menangkap kesalahan sebelum deploy.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(join(root, path), 'utf8');
+
+// Semua berkas JS di src/ (agar pemeriksaan keamanan tetap berlaku setelah app.js dipecah menjadi modul).
+const allSrc = (dir = 'src') => readdirSync(join(root, dir), { withFileTypes: true })
+  .flatMap(e => e.isDirectory() ? allSrc(`${dir}/${e.name}`) : e.name.endsWith('.js') ? [read(`${dir}/${e.name}`)] : []);
+
 const pkg = JSON.parse(read('package.json'));
 const declared = new Set([...Object.keys(pkg.dependencies || {}), ...Object.keys(pkg.devDependencies || {})]);
 
@@ -78,7 +83,7 @@ test('berkas PWA lama di root sebaiknya sudah dihapus (peringatan)', t => {
 });
 
 test('setiap tombol data-action di tampilan punya penangan', () => {
-  const app = read('src/app.js');
+  const app = allSrc().join('\n');
   const used = new Set([...app.matchAll(/data-action="([a-z-]+)"/g)].map(m => m[1]));
   assert.ok(used.size > 10, 'daftar aksi terlalu sedikit; pola pencarian mungkin rusak');
   const missing = [...used].filter(name => {
@@ -116,7 +121,7 @@ test('tombol Pasang memanggil jendela pemasangan langsung', () => {
 });
 
 test('tanggal Hijriah tampil di atas tanggal Masehi', () => {
-  const app = read('src/app.js');
+  const app = allSrc().join('\n');
   const at = app.indexOf('class="date-label"');
   const line = app.slice(at, app.indexOf('</div>', at));
   assert.ok(line.indexOf('hijriLabel()') > -1 && line.indexOf('hijriLabel()') < line.indexOf('Intl.DateTimeFormat'), 'hijriLabel() harus di depan Intl.DateTimeFormat');
@@ -160,13 +165,13 @@ test('keamanan: tanpa skrip inline dan CSP melarang skrip inline', () => {
   assert.match(headers, /X-Frame-Options: DENY/);
 });
 
-test('keamanan: semua atribut value="${...}" di app.js di-escape', () => {
-  const app = read('src/app.js');
-  const bad = [...app.matchAll(/value="\$\{([^{}]*)\}"/g)].filter(m => !m[1].startsWith('esc('));
+test('keamanan: semua atribut value="${...}" di src/ di-escape', () => {
+  const app = allSrc().join('\n');
+  const bad = [...app.matchAll(/(?<![\w-])value="\$\{([^{}]*)\}"/g)].filter(m => !m[1].startsWith('esc('));
   assert.deepEqual(bad.map(m => m[1]), []);
 });
 
-test('keamanan: app.js tidak memakai eval / new Function / document.write', () => {
-  const app = read('src/app.js');
+test('keamanan: src/ tidak memakai eval / new Function / document.write', () => {
+  const app = allSrc().join('\n');
   assert.equal(/\beval\(|new Function|document\.write/.test(app), false);
 });

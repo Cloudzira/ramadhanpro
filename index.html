@@ -25,7 +25,16 @@
   </section>
   <section class="login-screen" id="login-screen" aria-labelledby="login-title" hidden>
     <div class="login-story"><div class="startup-mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div><div class="login-eyebrow">RUANG IBADAH PRIBADIMU</div><h1 class="login-title" id="login-title">Mulai dari niat, lanjut dengan namamu.</h1><p class="login-copy">Catat perjalanan ibadah dengan tenang. Progres tersimpan di browser pada perangkat ini.</p></div>
-    <form class="login-form-wrap" id="profile-form"><h2>Selamat datang</h2><p>Perkenalkan dirimu agar RamadhanPro bisa menyapa perjalananmu.</p><label for="profile-name-input">Nama panggilan</label><input id="profile-name-input" name="displayName" maxlength="40" autocomplete="name" placeholder="Contoh: Aisyah" required><button class="btn primary" type="submit">Lanjutkan <span aria-hidden="true">→</span></button><button class="login-skip" id="profile-skip" type="button">Lanjut tanpa mengisi nama</button><p class="local-notice">Ini bukan akun online. Tidak ada kata sandi atau autentikasi; nama hanya disimpan di perangkat ini.</p></form>
+    <form class="login-form-wrap" id="profile-form" novalidate>
+      <ol class="onb-steps" id="onb-steps" aria-label="Langkah pengaturan awal"><li class="on"></li><li></li><li></li></ol>
+      <div class="onb-step" data-onb-step="1"><h2>Selamat datang</h2><p>Perkenalkan dirimu agar RamadhanPro bisa menyapa perjalananmu.</p><label for="profile-name-input">Nama panggilan</label><input id="profile-name-input" name="displayName" maxlength="40" autocomplete="name" placeholder="Contoh: Aisyah"></div>
+      <div class="onb-step" data-onb-step="2" hidden><h2>Kota dan awal Ramadhan</h2><p>Dipakai untuk menghitung jadwal salat dan imsak di perangkatmu. Lokasi tidak dikirim ke server.</p><label for="onb-city">Kota</label><select id="onb-city"><option value="">Lewati dulu, atur nanti di Pengaturan</option></select><label for="onb-start-text">Awal Ramadhan</label><div id="onb-start-slot"></div><p class="onb-hint">Terisi dari perkiraan kalender Hijriah. Sesuaikan dengan pengumuman pemerintah atau ormas yang kamu ikuti.</p></div>
+      <div class="onb-step" data-onb-step="3" hidden><h2>Pengingat salat</h2><p>Opsional. Notifikasi di sini hanya muncul saat RamadhanPro sedang terbuka. Untuk alarm yang tetap berbunyi saat aplikasi tertutup, unduh berkas .ics dari halaman Kalender.</p><button class="btn" type="button" id="onb-notify">Izinkan notifikasi</button></div>
+      <p class="onb-note" id="onb-note" role="status"></p>
+      <div class="onb-actions"><button class="btn" type="button" id="onb-back" hidden>Kembali</button><button class="btn primary" type="submit" id="onb-next">Lanjutkan <span aria-hidden="true">→</span></button></div>
+      <button class="login-skip" id="profile-skip" type="button">Lanjut tanpa mengisi nama</button>
+      <p class="local-notice">Ini bukan akun online. Tidak ada kata sandi atau autentikasi; data hanya disimpan di perangkat ini.</p>
+    </form>
   </section>
   <div class="shell">
     <aside class="sidebar" aria-label="Navigasi utama">

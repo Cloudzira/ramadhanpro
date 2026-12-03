@@ -25,7 +25,15 @@ Folder `dist/` dapat di-host sebagai situs statis (Cloudflare Pages, Vercel, Git
 | Berkas | Fungsi |
 | --- | --- |
 | `index.html` | Kerangka halaman dan layar pembuka/masuk (tanpa skrip dan gaya inline) |
-| `src/app.js` | Logika aplikasi, tampilan, dan satu router event ("EVENT ROUTER") |
+| `src/app.js` | Penghubung: router event ("EVENT ROUTER"), `render()`, pengingat, pemasangan PWA, pencarian, layar masuk |
+| `src/store.js` | State bersama: `db` (data pengguna, objek tetap), `ui` (halaman aktif, tanggal terpilih), `defaults`, `mergeSnapshot` |
+| `src/domain.js` | Perhitungan tanpa tampilan: fase Ramadhan, skor harian, runtunan, jadwal salat, acara berikutnya |
+| `src/components.js` | Bagian tampilan bersama: topbar, navigasi, kartu statistik, hero, footer, panel doa |
+| `src/views/` | Satu berkas per halaman: `home`, `daily`, `calendar`, `plan`, `report`, `settings` |
+| `src/imsakiyah.js`, `src/tilawah.js`, `src/compass.js` | Logika murni (dites di Node): tabel imsakiyah dan ekspor .ics, target khatam, kompas kiblat |
+| `src/views/jadwal.js` | Panel Kalender: tabel imsakiyah (cetak/.ics) dan arah kiblat |
+| `src/icons.js`, `src/constants.js` | Ikon SVG dan judul halaman; daftar tetap (salat, kebiasaan, tugas) |
+| `src/util/` | Helper murni: `date.js` (kunci tanggal, format dd/mm/yyyy), `html.js` (`esc`) |
 | `src/styles.css` | Seluruh gaya, berlapis dari 1 sampai 6; lapisan akhir menimpa lapisan awal |
 | `src/data/` | Konten ibadah: `doa.js`, `quotes.js` (ayat/hadis), `cities.js` — mudah diperiksa ustaz tanpa menyentuh kode |
 | `src/prayer.js` | Jadwal salat dan arah kiblat (Adhan JS), preset Kemenag RI, koreksi manual |
